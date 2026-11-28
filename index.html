@@ -56,6 +56,43 @@
         background-size: 3px 3px;
     }
 
+    /* CalyVyre 2.0 announcement */
+    .release-banner {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        padding: 15px 24px;
+        background: linear-gradient(100deg, rgba(19, 28, 43, 0.98), rgba(28, 48, 69, 0.98));
+        border-bottom: 1px solid rgba(193, 137, 63, 0.35);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+        text-align: left;
+    }
+    .release-banner-copy { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .release-banner-badge {
+        flex-shrink: 0; padding: 5px 9px; border: 1px solid var(--brass-dim);
+        border-radius: 3px; color: #e6c48c; font-family: var(--mono);
+        font-size: 10px; font-weight: 500; letter-spacing: 1.2px;
+    }
+    .release-banner-text strong {
+        display: block; margin-bottom: 3px; color: var(--paper);
+        font-family: var(--serif); font-size: 19px; font-weight: 500;
+    }
+    .release-banner-text span { color: var(--paper-dim); font-size: 13px; line-height: 1.5; }
+    .release-banner-link {
+        flex-shrink: 0; padding: 9px 14px; border: 1px solid rgba(142, 194, 189, 0.45);
+        border-radius: 4px; color: var(--teal-bright); font-family: var(--mono);
+        font-size: 12px; text-decoration: none;
+        transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .release-banner-link:hover {
+        transform: translateY(-1px); border-color: var(--teal-bright);
+        background: rgba(84, 123, 120, 0.14);
+    }
+
     .container {
         position: relative;
         z-index: 1;
@@ -621,6 +658,15 @@
     }
 
     /* ===== Mobile ===== */
+    @media (max-width: 600px) {
+        .release-banner { gap: 12px; padding: 14px 18px; }
+        .release-banner-copy { align-items: flex-start; gap: 9px; }
+        .release-banner-badge { margin-top: 3px; font-size: 9px; letter-spacing: 0.7px; }
+        .release-banner-text strong { font-size: 17px; }
+        .release-banner-text span { font-size: 12px; }
+        .release-banner-link { width: 100%; text-align: center; }
+    }
+
     @media (max-width: 900px) {
         .container {
             flex-direction: column-reverse;
@@ -697,6 +743,19 @@
 </head>
 <body>
 <div class="noise"></div>
+
+<div class="release-banner" role="region" aria-label="CalyVyre 2.0 announcement">
+    <div class="release-banner-copy">
+        <span class="release-banner-badge">COMING SOON</span>
+        <div class="release-banner-text">
+            <strong>CalyVyre 2.0 is on its way</strong>
+            <span>Improved interface, enhanced DPI support, better stability and much more.</span>
+        </div>
+    </div>
+    <a class="release-banner-link" href="https://t.me/CalyVyre" target="_blank" rel="noopener noreferrer">
+        Follow development updates →
+    </a>
+</div>
 
 <div class="container">
     <div class="left">
